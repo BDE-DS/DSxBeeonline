@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Scholar x Beeonline | AI Corporate Training Proposal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+  :root{
+    --gold:#F5A623;
+    --gold-dark:#c9860f;
+    --ink:#14120f;
+    --ink-soft:#3a362f;
+    --paper:#faf8f4;
+    --paper-line:#e8e2d6;
+    --white:#ffffff;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    font-family:'DM Sans', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+  }
+
+  h1,h2,h3,h4{ font-family:'Playfair Display', serif; font-weight:600; }
+
+  .wrap{ max-width:980px; margin:0 auto; }
+
+  /* ---------- COVER ---------- */
+  .cover{
+    position:relative;
+    background:var(--ink);
+    color:var(--white);
+    padding:90px 60px 70px;
+    overflow:hidden;
+  }
+  .cover::before{
+    content:"";
+    position:absolute; top:-120px; right:-120px;
+    width:340px; height:340px; border-radius:50%;
+    border:1px solid rgba(245,166,35,0.25);
+  }
+  .cover::after{
+    content:"";
+    position:absolute; bottom:-160px; left:-100px;
+    width:260px; height:260px; border-radius:50%;
+    background:radial-gradient(circle, rgba(245,166,35,0.08), transparent 70%);
+  }
+  .cover-eyebrow{
+    color:var(--gold);
+    letter-spacing:3px;
+    font-size:12px;
+    font-weight:600;
+    text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .cover h1{
+    font-size:44px;
+    line-height:1.15;
+    max-width:640px;
+    margin-bottom:18px;
+  }
+  .cover p.sub{
+    font-size:16px;
+    color:rgba(255,255,255,0.72);
+    max-width:520px;
+    margin-bottom:50px;
+  }
+  .cover-meta{
+    display:flex;
+    gap:50px;
+    flex-wrap:wrap;
+    border-top:1px solid rgba(255,255,255,0.15);
+    padding-top:28px;
+    position:relative;
+    z-index:1;
+  }
+  .cover-meta div span.label{
+    display:block;
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.5);
+    margin-bottom:6px;
+  }
+  .cover-meta div span.value{
+    font-size:16px;
+    font-weight:600;
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{ padding:60px 60px; }
+  .section-tag{
+    color:var(--gold-dark);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .section h2{
+    font-size:30px;
+    margin-bottom:20px;
+    color:var(--ink);
+  }
+  .section p.lead{
+    font-size:15.5px;
+    color:var(--ink-soft);
+    max-width:680px;
+    margin-bottom:10px;
+  }
+
+  /* ---------- OVERVIEW STRIP ---------- */
+  .overview-strip{
+    background:var(--white);
+    border:1px solid var(--paper-line);
+    border-radius:10px;
+    padding:34px 38px;
+    margin-top:30px;
+  }
+  .overview-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+    margin-top:24px;
+  }
+  .overview-grid .item span.label{
+    display:block;
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:#9a9284;
+    margin-bottom:8px;
+  }
+  .overview-grid .item span.value{
+    font-size:17px;
+    font-weight:600;
+    color:var(--ink);
+  }
+
+  /* ---------- PARTS ---------- */
+  .part-block{ margin-top:56px; }
+  .part-label{
+    display:inline-block;
+    background:var(--ink);
+    color:var(--gold);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    padding:7px 16px;
+    border-radius:30px;
+    margin-bottom:16px;
+  }
+  .part-block h3{
+    font-size:24px;
+    margin-bottom:6px;
+  }
+  .part-block p.part-desc{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    max-width:640px;
+    margin-bottom:26px;
+  }
+
+  /* ---------- MODULE CARDS ---------- */
+  .module-card{
+    background:var(--white);
+    border:1px solid var(--paper-line);
+    border-radius:10px;
+    padding:30px 34px;
+    margin-bottom:20px;
+    position:relative;
+  }
+  .module-card::before{
+    content:"";
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width:4px;
+    background:var(--gold);
+    border-radius:10px 0 0 10px;
+  }
+  .module-number{
+    font-family:'Playfair Display', serif;
+    font-size:13px;
+    color:var(--gold-dark);
+    font-weight:600;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .module-card h4{
+    font-size:19px;
+    margin-bottom:16px;
+    color:var(--ink);
+  }
+  .module-row{ margin-bottom:14px; }
+  .module-row:last-child{ margin-bottom:0; }
+  .module-row .row-label{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:#9a9284;
+    margin-bottom:6px;
+  }
+  .module-row p{
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+  .module-row ul{
+    list-style:none;
+    padding:0;
+  }
+  .module-row ul li{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    padding-left:16px;
+    position:relative;
+    margin-bottom:6px;
+  }
+  .module-row ul li::before{
+    content:"";
+    position:absolute;
+    left:0; top:8px;
+    width:5px; height:5px;
+    border-radius:50%;
+    background:var(--gold);
+  }
+  .pill-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .pill{
+    background:#fbf1de;
+    color:var(--gold-dark);
+    font-size:12.5px;
+    font-weight:600;
+    padding:5px 14px;
+    border-radius:20px;
+    border:1px solid #f0dcb0;
+  }
+
+  /* ---------- INVESTMENT ---------- */
+  .investment{
+    background:var(--ink);
+    color:var(--white);
+    padding:60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .investment::before{
+    content:"";
+    position:absolute; top:-100px; right:-80px;
+    width:280px; height:280px; border-radius:50%;
+    border:1px solid rgba(245,166,35,0.2);
+  }
+  .investment h2{ color:var(--white); font-size:28px; margin-bottom:26px; }
+  .invest-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:10px;
+    padding:34px 38px;
+    max-width:560px;
+    position:relative;
+    z-index:1;
+  }
+  .invest-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .invest-row:last-child{ border-bottom:none; }
+  .invest-row span.label{ font-size:14.5px; color:rgba(255,255,255,0.65); }
+  .invest-row span.value{ font-size:17px; font-weight:600; color:var(--gold); }
+  .invest-note{
+    font-size:13px;
+    color:rgba(255,255,255,0.5);
+    margin-top:20px;
+  }
+
+  /* ---------- TRAINER ---------- */
+  .trainer{
+    padding:60px;
+    background:var(--paper);
+  }
+  .trainer-card{
+    display:flex;
+    gap:36px;
+    background:var(--white);
+    border:1px solid var(--paper-line);
+    border-radius:10px;
+    padding:36px;
+    align-items:center;
+  }
+  .trainer-card h3{ font-size:22px; margin-bottom:8px; }
+  .trainer-card .role{
+    color:var(--gold-dark);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .trainer-card p{ font-size:14.5px; color:var(--ink-soft); }
+
+  /* ---------- FOOTER ---------- */
+  .footer{
+    background:var(--ink);
+    color:rgba(255,255,255,0.55);
+    text-align:center;
+    padding:34px;
+    font-size:13px;
+  }
+  .footer strong{ color:var(--gold); }
+
+  @media (max-width:700px){
+    .cover{ padding:60px 24px 50px; }
+    .cover h1{ font-size:30px; }
+    .section{ padding:44px 22px; }
+    .investment{ padding:44px 22px; }
+    .trainer{ padding:44px 22px; }
+    .cover-meta{ gap:28px; }
+    .overview-grid{ grid-template-columns:1fr; }
+    .trainer-card{ flex-direction:column; text-align:center; }
+    .module-card{ padding:24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- COVER -->
+  <section class="cover">
+    <div class="cover-eyebrow">AI Corporate Training Proposal</div>
+    <h1>Digital Scholar x Beeonline</h1>
+    <p class="sub">A full AI training program for Beeonline, opening with a shared foundations session for the whole team, followed by department-specific tracks for SEO, Social Media, Copywriting, Graphic Design, and Performance Marketing.</p>
+    <div class="cover-meta">
+      <div><span class="label">Prepared For</span><span class="value">Beeonline</span></div>
+      <div><span class="label">Prepared By</span><span class="value">Rishi Jain, Digital Scholar</span></div>
+      <div><span class="label">Delivery Mode</span><span class="value">Online</span></div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="section">
+    <div class="section-tag">Program Overview</div>
+    <h2>Built for how Beeonline actually works</h2>
+    <p class="lead">Beeonline's marketing team runs across SEO, content, performance, social, and design, each with different tools and different problems. This program starts with a shared foundations session for all 25 team members, then moves into structured, department-specific AI workflows that hold up in real client delivery.</p>
+
+    <div class="overview-strip">
+      <div class="overview-grid">
+        <div class="item"><span class="label">Format</span><span class="value">Online, Live</span></div>
+        <div class="item"><span class="label">Modules</span><span class="value">8 Modules Across 4 Parts</span></div>
+        <div class="item"><span class="label">Audience</span><span class="value">SEO, Social, Copy, Design, Performance</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 1 -->
+  <section class="section" style="padding-top:0;">
+    <div class="part-block" style="margin-top:0;">
+      <span class="part-label">Part 1</span>
+      <h3>AI Foundations for the Whole Team</h3>
+      <p class="part-desc">A shared introductory session for the full 25-member team across departments, building common AI vocabulary and a delegation mindset before the department-specific parts begin.</p>
+
+      <div class="module-card">
+        <div class="module-number">Module 1</div>
+        <h4>AI Fundamentals & The Delegation Shift</h4>
+        <div class="module-row">
+          <div class="row-label">Objective</div>
+          <p>Give participants a working model of Claude, ChatGPT, and Gemini, and shift their mindset from prompting to delegating finished work.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Topics Covered</div>
+          <ul>
+            <li>LLM basics, tokens, context windows, model selection</li>
+            <li>Claude vs ChatGPT vs Gemini, strengths and use cases</li>
+            <li>Data privacy and training data policies</li>
+            <li>Why prompting alone produces shallow output</li>
+            <li>Structuring delegation-style instructions with context and constraints</li>
+          </ul>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Outcome</div>
+          <p>Participants pick the right tool per task and write instructions that produce usable output on the first try.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Tools Covered</div>
+          <div class="pill-group">
+            <span class="pill">Claude</span><span class="pill">ChatGPT</span><span class="pill">Gemini</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-number">Module 2</div>
+        <h4>AI Across Roles & Professional Practice</h4>
+        <div class="module-row">
+          <div class="row-label">Objective</div>
+          <p>Show relevant use cases across functions and set baseline standards for professional AI use at Beeonline.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Topics Covered</div>
+          <ul>
+            <li>Live walkthroughs across SEO, content, performance, social, design</li>
+            <li>What NOT to hand to AI, judgment calls and client-sensitive work</li>
+            <li>Saving and reusing prompts, client confidentiality practices</li>
+          </ul>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Outcome</div>
+          <p>Every participant leaves with one applicable use case and practical habits to use immediately.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Tools Covered</div>
+          <div class="pill-group">
+            <span class="pill">Claude</span><span class="pill">ChatGPT</span><span class="pill">Gemini</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="part-block">
+      <span class="part-label">Part 2</span>
+      <h3>AI for SEO</h3>
+      <p class="part-desc">Moves the SEO team from manual research to repeatable, AI-driven workflows for keyword research, audits, and competitor tracking.</p>
+
+      <div class="module-card">
+        <div class="module-number">Module 3</div>
+        <h4>SEO Research & Content Gap Systems</h4>
+        <div class="module-row">
+          <div class="row-label">Objective</div>
+          <p>Move SEO team from manual keyword research to AI-driven, repeatable research workflows.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Topics Covered</div>
+          <ul>
+            <li>Keyword clustering and search intent mapping with AI</li>
+            <li>Competitor content gap analysis, built as a reusable skill</li>
+            <li>On-page and technical audit checklists</li>
+          </ul>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Outcome</div>
+          <p>SEO team runs research and audits through saved AI workflows instead of manual, one-off searches.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Tools Covered</div>
+          <div class="pill-group">
+            <span class="pill">Claude</span><span class="pill">ChatGPT</span><span class="pill">Gemini</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-number">Module 4</div>
+        <h4>Automated Competitor & Rank Intelligence</h4>
+        <div class="module-row">
+          <div class="row-label">Objective</div>
+          <p>Build recurring, automated tracking of competitor SEO activity and ranking shifts.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Topics Covered</div>
+          <ul>
+            <li>Competitor tracking skill, built once, run weekly</li>
+            <li>Connecting live search and analytics data via MCP</li>
+            <li>Turning raw SEO data into client-ready reports</li>
+          </ul>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Outcome</div>
+          <p>Team receives weekly competitor and rank intelligence without manual data pulls.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Tools Covered</div>
+          <div class="pill-group">
+            <span class="pill">Claude</span><span class="pill">MCP Connectors</span><span class="pill">Google Analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PART 2 -->
+    <div class="part-block">
+      <span class="part-label">Part 3</span>
+      <h3>AI for Social Media, Copywriting & Graphic Design</h3>
+      <p class="part-desc">Builds a repeatable, brand-accurate content system for the team, replacing single-draft prompting with structured production and ideation workflows.</p>
+
+      <div class="module-card">
+        <div class="module-number">Module 5</div>
+        <h4>Brand Voice & Content Production Systems</h4>
+        <div class="module-row">
+          <div class="row-label">Objective</div>
+          <p>Build a repeatable, brand-accurate content system for copywriters and social media.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Topics Covered</div>
+          <ul>
+            <li>Brand voice replication as a reusable Skill</li>
+            <li>Multi-format repurposing, one asset into five formats</li>
+            <li>Full content calendar generation from a single brief</li>
+            <li>Editing frameworks that catch generic AI phrasing</li>
+          </ul>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Outcome</div>
+          <p>Team produces on-brand copy and content calendars across formats without rebuilding guidance each session.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Tools Covered</div>
+          <div class="pill-group">
+            <span class="pill">Claude</span><span class="pill">Skills</span><span class="pill">ChatGPT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-number">Module 6</div>
+        <h4>AI-Assisted Design & Trend Ideation</h4>
+        <div class="module-row">
+          <div class="row-label">Objective</div>
+          <p>Give social and design team systematic ideation workflows instead of one-off caption or concept generation.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Topics Covered</div>
+          <ul>
+            <li>Trend-mining as a recurring skill</li>
+            <li>AI-assisted design briefs with structured creative constraints</li>
+            <li>Batch caption and copy variants per platform</li>
+          </ul>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Outcome</div>
+          <p>Team generates a full week of on-brand social and design concepts from one structured session.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Tools Covered</div>
+          <div class="pill-group">
+            <span class="pill">Claude</span><span class="pill">Skills</span><span class="pill">Gemini</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PART 3 -->
+    <div class="part-block">
+      <span class="part-label">Part 4</span>
+      <h3>AI for Performance Marketing</h3>
+      <p class="part-desc">Moves performance marketing from manual ad copy generation to structured testing, competitor intelligence, and live-data reporting.</p>
+
+      <div class="module-card">
+        <div class="module-number">Module 7</div>
+        <h4>Ad Copy & Competitor Intelligence Workflows</h4>
+        <div class="module-row">
+          <div class="row-label">Objective</div>
+          <p>Give performance marketer structured, repeatable workflows for ad testing and competitor analysis.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Topics Covered</div>
+          <ul>
+            <li>Structured A/B ad copy testing frameworks</li>
+            <li>Competitor ad library analysis, built as a recurring skill</li>
+            <li>Audience and targeting research with AI</li>
+          </ul>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Outcome</div>
+          <p>Performance marketer runs weekly competitor analysis and ad testing in minutes, not hours.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Tools Covered</div>
+          <div class="pill-group">
+            <span class="pill">Claude</span><span class="pill">ChatGPT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-number">Module 8</div>
+        <h4>Live Campaign Data & Automated Reporting</h4>
+        <div class="module-row">
+          <div class="row-label">Objective</div>
+          <p>Connect AI directly to live campaign data for real-time analysis and automated reporting.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Topics Covered</div>
+          <ul>
+            <li>Connecting Meta Ads and Google Analytics via MCP</li>
+            <li>Automated campaign performance summaries from raw data</li>
+            <li>Scheduling recurring performance reports</li>
+          </ul>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Outcome</div>
+          <p>Performance marketer generates reports from live data without manual exports or copy-paste.</p>
+        </div>
+        <div class="module-row">
+          <div class="row-label">Tools Covered</div>
+          <div class="pill-group">
+            <span class="pill">Claude</span><span class="pill">MCP Connectors</span><span class="pill">Meta Ads</span><span class="pill">Google Analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTMENT -->
+  <section class="investment">
+    <h2>Investment</h2>
+    <div class="invest-card">
+      <div class="invest-row">
+        <span class="label">Program Fee</span>
+        <span class="value">INR 6,50,000</span>
+      </div>
+      <div class="invest-row">
+        <span class="label">GST</span>
+        <span class="value">As Applicable</span>
+      </div>
+    </div>
+    <p class="invest-note">Fee covers full program design, delivery, and post-session support materials. Conveyance, if any, to be billed separately at actuals.</p>
+  </section>
+
+  <!-- TRAINER -->
+  <section class="trainer">
+    <div class="trainer-card">
+      <div>
+        <div class="role">Lead Trainer</div>
+        <h3>Rishi Jain</h3>
+        <p>Founder and CEO, Digital Scholar. Rishi has delivered corporate AI training and consulting to organizations including Lakme, KEI Industries, and Juniper Hotels, and leads every Digital Scholar engagement as the named trainer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Prepared by <strong>Digital Scholar</strong> for Beeonline
+  </div>
+
+</div>
+
+</body>
+</html>
